@@ -1,0 +1,18 @@
+<view class="{{plain ? 'plain' : ''}}">
+  <button wx:if="{{kind === 'button'}}" class="surface" disabled="{{disabled}}" bindtap="action">{{label}}</button>
+  <view wx:elif="{{kind === 'tabs' || kind === 'nav'}}" class="surface row">
+    <button wx:for="{{items}}" wx:key="*this" disabled="{{disabled}}" data-index="{{index}}" aria-label="{{item}}{{index === selected ? '，已选中' : ''}}" class="part {{index === selected ? 'active' : ''}}" bindtap="choose">{{item}}</button>
+  </view>
+  <label wx:elif="{{kind === 'switch'}}" class="surface row">{{label}}<switch checked="{{checked}}" disabled="{{disabled}}" bindchange="emitChange" /></label>
+  <view wx:elif="{{kind === 'input' || kind === 'search'}}" class="surface">
+    <input aria-label="{{label}}" placeholder="{{label}}" placeholder-class="hint" value="{{value}}" disabled="{{disabled}}" confirm-type="{{kind === 'search' ? 'search' : 'done'}}" bindinput="emitChange" bindconfirm="action" />
+  </view>
+  <block wx:elif="{{kind === 'dialog'}}">
+    <view wx:if="{{visible}}" class="mask" catchtouchmove="stopScroll">
+      <view class="surface" aria-role="dialog" aria-label="{{label}}">
+        <view>{{label}}</view><view class="row"><button class="part" bindtap="cancel">取消</button><button class="part active" disabled="{{disabled}}" bindtap="action">确认</button></view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="surface"><slot /></view>
+</view>
